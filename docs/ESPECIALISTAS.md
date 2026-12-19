@@ -1,27 +1,45 @@
 # Especialistas por disciplina: ESP-01 a ESP-21
 
-Veredito de nascimento (19/12/2026). N/A só por superfície inexistente.
+Vereditos de nascimento registrados em 19/12/2026, amarrados ao HEAD
+auditado `fe747ebdc3859ff2e38695988bc29aba3cb5f0c1` (main). Cada
+disciplina segue a cadeia referência, decisão e evidência: a referência
+é a prática ou fonte adotada, a decisão é o que foi aplicado neste
+repositório e a evidência é o arquivo, teste ou workflow que prova a
+aplicação nesse HEAD. N/A só por superfície inexistente, com o motivo
+na própria linha. Este registro foi completado após a auditoria
+recorrente apontar a ausência da cadeia referência, decisão e evidência
+neste documento; nenhuma outra alteração de código acompanha a
+correção, e a reauditoria no HEAD resultante confere o fechamento.
 
-| ESP | Disciplina | Veredito |
-|---|---|---|
-| ESP-01 | Produto | PASSA, dor CVE-2026-115499 |
-| ESP-02 | Arquitetura | PASSA, núcleo puro CLI/demo |
-| ESP-03 | UX/UI | PASSA, identidade própria |
-| ESP-04 | Front-end | PASSA, console zero |
-| ESP-05 | Back-end/API | N/A sem servidor |
-| ESP-06 | Dados/BI | N/A sem dados de usuário, bateria com frescor |
-| ESP-07 | Mobile | PASSA responsivo 390 |
-| ESP-08 | Desktop | PASSA CLI Node 24 |
-| ESP-09 | IoT | N/A sem hardware |
-| ESP-10 | Cloud/DevOps | PASSA Pages e workflows mínimos |
-| ESP-11 | Segurança ofensiva | PASSA regras adversariais SSRF/injection |
-| ESP-12 | AppSec defensiva | PASSA CSP, máscara, trava anti-rede |
-| ESP-13 | LGPD/governança IA | PASSA local sem coleta |
-| ESP-14 | QA | PASSA matriz com ferramenta real |
-| ESP-15 | Performance | PASSA budget |
-| ESP-16 | Acessibilidade | PASSA axe e contraste |
-| ESP-17 | Código limpo | PASSA lint/tipos |
-| ESP-18 | Docs/DX | PASSA README e exemplos |
-| ESP-19 | Supply chain | PASSA lockfile, SHA, SBOM |
-| ESP-20 | Observabilidade | PASSA trilha por hash, uptime |
-| ESP-21 | ML/IA | PASSA audita agente, sem modelo próprio |
+| ESP | Disciplina | Veredito | Referência | Decisão | Evidência |
+|---|---|---|---|---|---|
+| ESP-01 | Produto | PASSA | CVE-2026-115499 (MCP remoto, 16/12/2026) | Auditar egress e argumentos declarados antes da execução, dor real de quem expõe ferramenta de agente | `docs/PRODUTO.md`, regras R01 a R12 em `src/lib/ssrf.js`, 8 casos embutidos |
+| ESP-02 | Arquitetura | PASSA | Núcleo puro compartilhado (ADR 0001) | Mesmo núcleo determinístico para CLI e demonstração, sem rede e sem execução | `docs/architecture.md`, `docs/adr/0001-registro-de-decisoes.md`, `bin/agente-sem-ssrf.mjs` |
+| ESP-03 | UX/UI | PASSA | Identidade própria com design system | Posto de fronteira de rede, tokens próprios, hierarquia e respiro, sem paleta Armadaine | `docs/DESIGN.md`, tokens em `src/styles.css`, `tests/design-personalidade.test.js` |
+| ESP-04 | Front-end | PASSA | Render seguro e console silencioso | Render só com textContent, CSP com connect-src none, gate de console zero | `src/main.js`, `scripts/console-check.mjs`, workflow de CI |
+| ESP-05 | Back-end/API | N/A | Superfície inexistente: sem servidor nem API própria | Nada a auditar em back-end; a entrada é JSON declarado processado localmente | `docs/architecture.md`, `docs/SLO.md` |
+| ESP-06 | Dados/BI | N/A | Superfície inexistente: sem dados de usuário nem banco | Bateria de regras versionada com frescor de 30 dias no lugar de pipeline de dados | `scripts/frescor-dados.json`, `scripts/check-frescor.mjs`, `docs/DICIONARIO-DE-DADOS.md` |
+| ESP-07 | Mobile | PASSA | Responsivo com baseline visual | Layout até 390x844, alvos de 44px, safe-area, sem overflow horizontal | `docs/MOBILE.md`, baseline `tests/visual/baselines/mobile-390x844.png` |
+| ESP-08 | Desktop | PASSA | CLI Node 24 como superfície desktop | Binário local com códigos de saída 0/1/2/3 e relatórios JSON e Markdown | `bin/agente-sem-ssrf.mjs`, campo bin do `package.json`, `examples/` |
+| ESP-09 | IoT | N/A | Superfície inexistente: sem hardware nem firmware | Nenhum dispositivo envolvido; auditoria é de software local | `docs/architecture.md` |
+| ESP-10 | Cloud/DevOps | PASSA | GitHub Pages e workflows mínimos com permissão mínima | Deploy por workflow, actions fixadas por SHA, timeouts e permissions por job | `.github/workflows/pages.yml`, `.github/workflows/actions.lock`, `.github/workflows/ci.yml` |
+| ESP-11 | Segurança ofensiva | PASSA | OWASP SSRF Prevention, CWE-918 e CWE-88 | Regras adversariais contra metadata, loopback, rede privada, rebinding, redirect interno e argument injection | `docs/ARSENAL-2026-12-19.md`, `docs/TESTE-ADVERSARIO.md`, `tests/ssrf.test.js` |
+| ESP-12 | AppSec defensiva | PASSA | Defesa em profundidade no cliente | CSP restritiva, máscara de credencial em URL, trava anti-execução e anti-rede provada em teste | `index.html`, `THREAT-MODEL.md`, `tests/design-personalidade.test.js` |
+| ESP-13 | LGPD/governança de IA Aplicada | PASSA | LGPD e minimização de dados | Processamento 100% local, sem coleta, sem envio, sem modelo próprio decidindo veredito | `PRIVACY.md`, `docs/ADVERSARIAL-IA.md`, `docs/TESTES-ADVERSARIAIS-IA.md` |
+| ESP-14 | QA | PASSA | Matriz de camadas com ferramenta real | Unidade, cobertura com limiar, mutação com break, fuzz, axe, regressão visual e console, cada um com comando | `docs/MATRIZ-TESTES.md`, scripts em `package.json`, `tests/` |
+| ESP-15 | Performance | PASSA | Orçamento de performance medido | Budget de bytes executável no gate, sem regressão silenciosa | `scripts/perf-budget.mjs`, `scripts/perf-budget.json`, `lighthouserc.json` |
+| ESP-16 | Acessibilidade | PASSA | WCAG AA com axe nos três viewports | Contraste AA, foco visível, alvos de 44px, axe sem critical nem serious | `scripts/visual-check.mjs`, `docs/DESIGN.md`, baselines em `tests/visual/baselines/` |
+| ESP-17 | Código limpo | PASSA | Lint e tipos como gate | Lint próprio, typecheck estrito e formatação verificados em CI | `scripts/lint-real.mjs`, `tsconfig.json`, `scripts/format-check.mjs` |
+| ESP-18 | Docs/DX | PASSA | Documentação executável e exemplos reais | README com uso, exemplos que rodam na CLI e guias de operação | `README.md`, `examples/exposto.json`, `examples/fechado.json`, `docs/RUNBOOK.md` |
+| ESP-19 | Supply chain | PASSA | Lockfile, SHA pinning e SBOM | Dependências travadas, actions por SHA, SBOM CycloneDX e SPDX, Dependabot com cooldown | `package-lock.json`, `.github/dependabot.yml`, jobs de SBOM em `ci.yml` e `release.yml` |
+| ESP-20 | Observabilidade | PASSA | Trilha verificável e uptime | Auditoria com trilha por hash na CLI e uptime horário que abre issue | `bin/agente-sem-ssrf.mjs`, `.github/workflows/uptime.yml`, `docs/SLO.md` |
+| ESP-21 | ML/IA Aplicada | PASSA | Auditoria de agente sem modelo próprio | O produto audita ferramentas de agente com regras determinísticas; nenhum modelo gera o veredito | `docs/ADVERSARIAL-IA.md`, `.github/workflows/adversarial-ia.yml`, `tests/fixtures-adversarial-ia.json` |
+
+## Re-verificação
+
+Departamento reprovado corrige na mesma frente até aprovar: a falha
+apontada foi só a ausência da cadeia referência, decisão e evidência
+amarrada ao HEAD neste documento (os 21 vereditos já existiam). A
+correção é este registro; o fechamento se prova com a auditoria
+recorrente restrita a este repositório retornando zero NAO_PASSA no
+HEAD resultante, CI verde nesse HEAD e Pages respondendo 200.
