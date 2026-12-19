@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agente Sem SSRF: posto de fronteira para ferramentas de agente</title>
+<meta name="description" content="Auditoria local de egress e argumentos de ferramentas de agente: SSRF para metadata, loopback e rede privada, DNS rebinding, redirect para dentro e argument injection, sem executar comando nem acessar a URL analisada.">
+<meta name="theme-color" content="#123f2e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+<meta property="og:title" content="Agente Sem SSRF">
+<meta property="og:description" content="Auditoria local de egress e argumentos de ferramentas de agente, sem executar comando nem acessar a URL analisada.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="elevacao-a11y.css">
+</head>
+<body>
+<a class="skip-link" href="#app">Pular para o conteúdo</a>
+<header class="topo"><div class="interno">
+<a class="marca" href="./">Agente Sem SSRF<small>posto de fronteira de rede para ferramentas de agente</small></a>
+<span class="selo">100% local · nenhuma URL é acessada</span>
+</div></header>
+<main id="app"><noscript><p class="erro">O Agente Sem SSRF precisa de JavaScript, e todo o processamento é local, no seu aparelho. Pela linha de comando: node bin/agente-sem-ssrf.mjs chamadas.json</p></noscript></main>
+<footer class="rodape"><p>Agente Sem SSRF: allowlist de host, validação do IP depois da resolução, redirect revalidado e argv com separador. Bateria versionada com fonte e validade; nenhum comando é executado e nenhuma URL analisada é acessada.</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

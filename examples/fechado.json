@@ -1,0 +1,15 @@
+{
+  "allowlistHosts": [
+    "api.exemplo.com"
+  ],
+  "chamadas": [
+    {
+      "nome": "buscar-itens",
+      "url": "https://api.exemplo.com/v1/itens",
+      "args": [
+        "--",
+        "relatorio mensal"
+      ]
+    }
+  ]
+}

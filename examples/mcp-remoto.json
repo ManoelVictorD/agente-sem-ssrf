@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "nuvem": {
+      "url": "https://mcp.exemplo.com/sse",
+      "args": [
+        "--token=exemplo"
+      ]
+    }
+  }
+}

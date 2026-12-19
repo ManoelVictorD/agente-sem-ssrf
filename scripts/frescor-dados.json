@@ -1,0 +1,14 @@
+{
+  "itens": [
+    {
+      "nome": "bateria-ssrf",
+      "fonte": "CVE-2026-115499 (MCP remoto do Google Cloud CLI, 16/12/2026) + regras R01 a R12 em src/lib/ssrf.js",
+      "atualizado_em": "2026-12-19",
+      "validadeDias": 30,
+      "contemEm": {
+        "arquivo": "src/lib/ssrf.js",
+        "trecho": "atualizadoEm: '2026-12-19'"
+      }
+    }
+  ]
+}

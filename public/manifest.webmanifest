@@ -1,0 +1,32 @@
+{
+  "background_color": "#eef2f0",
+  "description": "Auditoria local de egress e argumentos de ferramentas de agente, sem executar comando nem acessar a URL analisada.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Agente Sem SSRF",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Sem SSRF",
+  "start_url": "./",
+  "theme_color": "#123f2e"
+}

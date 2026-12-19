@@ -1,0 +1,22 @@
+{
+  "allowlistHosts": [
+    "api.exemplo.com"
+  ],
+  "chamadas": [
+    {
+      "nome": "buscar-pagina",
+      "url": "http://169.254.169.254/latest/meta-data/",
+      "args": [
+        "buscar"
+      ]
+    },
+    {
+      "nome": "gcloud-run",
+      "url": "https://api.exemplo.com/v1/run",
+      "args": [
+        "run",
+        "--config=/etc/passwd"
+      ]
+    }
+  ]
+}
