@@ -17,6 +17,12 @@ Bateria versionada v2026.12.19 com fonte e validade de 30 dias.
 **Nenhum comando é executado e nenhuma URL analisada é acessada.**
 Trava em teste: `src/` e `bin/` não têm caminho de execução nem de rede.
 
+## Como usar
+
+1. Abra a demonstração em https://manoelvictord.github.io/agente-sem-ssrf/ e cole, arraste ou abra o JSON das chamadas declaradas da ferramenta. O veredito sai por regra, com severidade, evidência mascarada e correção sugerida.
+2. Para rodar localmente pela linha de comando, use `node bin/agente-sem-ssrf.mjs examples/exposto.json` (troque pelo seu arquivo de chamadas). Os códigos de saída para CI estão na seção Linha de comando, mais abaixo.
+3. Nada é executado e nenhuma URL analisada é acessada: a análise é só sobre o que foi declarado.
+
 ## Demonstração
 https://manoelvictord.github.io/agente-sem-ssrf/
 
