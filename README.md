@@ -1,5 +1,7 @@
 # Agente Sem SSRF
 
+![Tela inicial em desktop, baseline visual versionada](tests/visual/baselines/desktop-1440x900.png)
+
 **Sua ferramenta de agente sabe para onde está ligando?** Auditoria local
 de egress e argumentos de ferramentas de agente: analisa as chamadas
 declaradas (JSON colado localmente) e detecta SSRF para endpoint de
