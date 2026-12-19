@@ -6,7 +6,7 @@
   --verde:#123f2e; --verde2:#1b5a41; --lima:#7fb069; --lima-escuro:#3f6d2e;
   --bloqueio:#c0392b; --ambar:#9a6206; --texto:#16211b; --muted:#40544a;
   --borda:#b9cdc2; --raio:10px;
-  --fonte-titulo:"Trebuchet MS",Verdana,system-ui,sans-serif;
+  --fonte-titulo:Georgia,"Times New Roman",serif;
   --fonte-corpo:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --esp-1:8px; --esp-2:14px; --esp-3:22px; --esp-4:34px;
 }
