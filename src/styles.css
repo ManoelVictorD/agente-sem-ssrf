@@ -78,3 +78,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 html,body{overflow-x:hidden}
+
+/* CLS 2026-12-21 (AUD-04): o estado inicial nasce só pelo JS dentro de
+   #app; sem reserva, o rodapé visível saltava 0,141/0,148/0,297
+   (1440/768/390) quando o conteúdo montava. Reservar uma tela inteira
+   para #app mantém o rodapé fora da primeira tela até o conteúdo real
+   (bem mais alto) ocupar o espaço, sem esconder nada. */
+#app{min-height:100vh;min-height:100svh}
