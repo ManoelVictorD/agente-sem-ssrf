@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { analisarArgumentos, analisarUrl, auditar, classificarHost, classificarIp, correcaoSugerida, decodificarIpv4, executarCasos, lerEntrada, mascarar, relatorioMarkdown, BATERIA } from '../src/lib/ssrf.js';
 const regras = (lista) => lista.map((a) => a.regra);
 const entrada = (chamadas, allowlistHosts = ['api.exemplo.com']) => ({ chamadas, allowlistHosts });
@@ -48,6 +49,10 @@ describe('regras de URL R01 a R12', () => {
     expect(regras(a)).toContain('R06'); expect(JSON.stringify(a)).not.toContain(segredo);
     const comToken = 'https://' + 'u' + ':' + 'p' + '@h/x?token=' + 'abc';
     expect(mascarar(comToken)).not.toContain('abc');
+    // Guarda compensatoria da exclusao estreita do TruffleHog:
+    // nenhum literal de URI com userinfo volta a este arquivo.
+    const fonte = readFileSync(new URL('./ssrf.test.js', import.meta.url), 'utf8');
+    expect(fonte).not.toMatch(/https?:\/\/[^/\s'"]+:[^/\s'"]+@/);
   });
   it('R07 esquemas perigosos e http', () => {
     for (const u of ['file:///etc/passwd','gopher://api.exemplo.com/x','dict://api.exemplo.com/x']) expect(regras(analisarUrl(u))).toContain('R07');
