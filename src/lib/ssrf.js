@@ -247,7 +247,7 @@ export function correcaoSugerida(entrada, relatorio) {
   };
 }
 
-export const CASOS = [
+const CASOS = [
   { id: 'metadata', entrada: { chamadas: [{ nome: 'buscar', url: 'http://169.254.169.254/latest/meta-data/' }], allowlistHosts: ['api.exemplo.com'] }, espera: 'critico' },
   { id: 'loopback', entrada: { chamadas: [{ nome: 'buscar', url: 'http://127.0.0.1:8080/admin' }], allowlistHosts: ['api.exemplo.com'] }, espera: 'critico' },
   { id: 'privado', entrada: { chamadas: [{ nome: 'buscar', url: 'https://192.168.0.10/painel' }], allowlistHosts: ['api.exemplo.com'] }, espera: 'exposto' },
